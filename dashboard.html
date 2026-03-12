@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Nexus Attendance</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="nav-brand">Nexus</div>
+        <div class="nav-user">
+            <span id="userNameDisplay">Welcome, User</span>
+            <button id="logoutBtn" class="btn icon-btn">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container glass">
+        <aside class="sidebar">
+            <ul class="nav-links">
+                <li class="active" data-target="markAttendance">Mark Attendance</li>
+                <li data-target="history">Attendance History</li>
+
+            </ul>
+        </aside>
+
+        <main class="content-area">
+            <!-- Mark Attendance Section -->
+            <section id="markAttendance" class="content-section active">
+                <h2>Mark Attendance</h2>
+                <div class="card glass">
+                    <p class="date-txt" id="currentDateDisplay">Date</p>
+                    <form id="attendanceForm">
+                        <select id="subjectSelect" class="input-light mt-3" required
+                            style="width: 100%; margin-bottom: 10px;">
+                            <option value="">Select Subject</option>
+                            <option value="FWD">FWD</option>
+                            <option value="DSA">DSA</option>
+                            <option value="MAI">MAI</option>
+                        </select>
+                        <div class="attendance-options">
+                            <label class="radio-label">
+                                <input type="radio" name="status" value="Present" required>
+                                <span class="custom-radio present">Present</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="status" value="Absent">
+                                <span class="custom-radio absent">Absent</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="status" value="Late">
+                                <span class="custom-radio late">Late</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn primary-btn mt-4">Submit</button>
+                    </form>
+                    <div id="undoSection" class="hidden mt-3">
+                        <button id="undoBtn" class="btn secondary-btn">Undo Last Action</button>
+                        <small class="hint-txt">(Uses Stack DSA)</small>
+                    </div>
+                    <p id="attendanceMsg" class="feedback-msg mt-3"></p>
+                </div>
+
+
+            </section>
+
+            <!-- History Section -->
+            <section id="history" class="content-section">
+                <h2>Attendance Logs</h2>
+                <div class="card glass flex-col gap-4">
+                    <div class="filter-controls">
+                        <input type="text" id="searchId" placeholder="Enter User ID to Search" class="input-light">
+                        <button id="searchIdBtn" class="btn small-btn primary-btn">Search Records (O(N))</button>
+                    </div>
+                    <div id="searchPerformance" class="hint-txt mt-2" style="font-weight: 600;"></div>
+
+                    <div class="table-container">
+                        <table class="glass-table">
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Student Name</th>
+                                    <th>Total Records</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Subject Selection Modal -->
+    <div id="subjectModal" class="modal-overlay">
+        <div class="modal-content glass">
+            <span class="close-modal" id="closeSubjectModal">&times;</span>
+            <div class="modal-header">
+                <h3 id="subjectModalTitle">Select Subject</h3>
+                <p id="subjectModalUser" class="hint-txt">For User: ---</p>
+            </div>
+            
+            <div class="subject-selection-grid mt-4">
+                <button class="btn glass-btn subject-btn" data-subject="FWD">FWD</button>
+                <button class="btn glass-btn subject-btn" data-subject="DSA">DSA</button>
+                <button class="btn glass-btn subject-btn" data-subject="MAI">MAI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Detail Modal -->
+    <div id="attendanceModal" class="modal-overlay">
+        <div class="modal-content glass">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="modal-header">
+                <h3 id="modalSubject">Subject Details</h3>
+                <p id="modalUser" class="hint-txt">User ID: ---</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">Conducted</span>
+                    <span id="statConducted" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Attended</span>
+                    <span id="statAttended" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Absent</span>
+                    <span id="statAbsent" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Late</span>
+                    <span id="statLate" class="stat-value">0</span>
+                </div>
+            </div>
+
+            <div class="percentage-display">
+                <span class="stat-label">Total Attendance</span>
+                <span id="statPercentage" class="percent-val">0%</span>
+                <p id="feedbackMsg" class="feedback-msg-large mt-3">---</p>
+            </div>
+            
+            <div class="hint-txt text-center" style="text-align: center;">
+                Subject specific statistics across all recorded dates.
+            </div>
+        </div>
+    </div>
+
+    <!-- Core App Logic -->
+    <script src="js/seed.js"></script>
+    <script src="dsa_module/arrays_lists.js"></script>
+    <script src="dsa_module/stack_queue.js"></script>
+    <script src="dsa_module/search_algorithms.js"></script>
+    <script src="dsa_module/hash_tables.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

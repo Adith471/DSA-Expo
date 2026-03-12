@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Tracker - Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <div class="auth-container glass">
+        <div class="auth-header">
+            <h1>Nexus</h1>
+            <p>Digital Attendance System</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" id="loginTab">Login</button>
+            <button class="tab-btn" id="registerTab">Register</button>
+        </div>
+
+        <form id="loginForm" class="auth-form active">
+            <div class="input-group">
+                <input type="text" id="loginUsername" required placeholder=" ">
+                <label for="loginUsername">Username / ID</label>
+            </div>
+            <div class="input-group">
+                <input type="password" id="loginPassword" required placeholder=" ">
+                <label for="loginPassword">Password</label>
+            </div>
+            <button type="submit" class="btn primary-btn">Login</button>
+            <p id="loginError" class="error-msg"></p>
+        </form>
+
+        <form id="registerForm" class="auth-form">
+            <div class="input-group">
+                <input type="text" id="regName" required placeholder=" ">
+                <label for="regName">Full Name</label>
+            </div>
+            <div class="input-group">
+                <input type="text" id="regId" required placeholder=" ">
+                <label for="regId">User ID</label>
+            </div>
+            <div class="input-group">
+                <input type="password" id="regPassword" required placeholder=" ">
+                <label for="regPassword">Password</label>
+            </div>
+            <button type="submit" class="btn primary-btn">Register</button>
+            <p id="regMessage" class="feedback-msg"></p>
+        </form>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
